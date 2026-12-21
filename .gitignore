@@ -1,0 +1,29 @@
+# dependencies
+node_modules/
+
+# builds
+dist/
+*.tsbuildinfo
+
+# environment and local secrets
+.env
+.env.local
+.env.*.local
+.dev.vars
+.dev.vars.*
+
+# cloudflare / wrangler local state
+.wrangler/
+
+# logs
+*.log
+npm-debug.log*
+
+# editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# local preview artefacts
+.preview*/

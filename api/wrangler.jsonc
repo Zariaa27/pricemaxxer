@@ -1,0 +1,37 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "pricemaxxer",
+  "main": "src/worker.ts",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  "observability": {
+    "enabled": true
+  },
+
+  // One Worker serves both halves of the product:
+  //   /api/*  -> src/worker.ts (JSON API)
+  //   rest    -> ../web/dist   (static UI, SPA fallback to index.html)
+  // Build the UI first (`npm run build` in ../web) before `wrangler dev` or `wrangler deploy`.
+  "assets": {
+    "directory": "../web/dist",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*", "/health"]
+  },
+
+  // Non-secret configuration. Every pricing value can still be overridden per
+  // request. API_KEY is a secret: `npx wrangler secret put API_KEY` — never here.
+  "vars": {
+    // Empty = no cross-origin browser access. The bundled UI is same-origin and
+    // needs none. Add comma-separated origins for other browser-based clients.
+    "CORS_ORIGINS": "",
+    "RATE_LIMIT_WINDOW_MS": "60000",
+    "RATE_LIMIT_MAX": "120",
+    "DEFAULT_CURRENCY": "CAD",
+    "DEFAULT_GST_RATE": "5",
+    "DEFAULT_QST_RATE": "9.975",
+    "DEFAULT_ROUND_STEP": "5",
+    "DEFAULT_STRIPE_PERCENT_FEE": "2.9",
+    "DEFAULT_STRIPE_FIXED_FEE": "0.3"
+  }
+}

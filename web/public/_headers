@@ -1,0 +1,11 @@
+# Cloudflare Workers Static Assets headers (copied into dist/ by Vite).
+# API responses set their own headers in api/src/worker.ts.
+
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: no-referrer
+  X-Frame-Options: DENY
+
+# Vite emits content-hashed filenames, so assets can be cached forever.
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
